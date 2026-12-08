@@ -1,7 +1,24 @@
-/**
-Напишіть програму, яка запитує у користувача рядки prompt().
-Введення рядків має бути завершено, коли користувач вводить рядок end.
-Далі програма перевіряє кожен рядок, чи є у ньому цифри, якщо так,
-додає на початок рядка текст Numbers:,
-якщо ні – No numbers: і виводить результат у вигляді таблиці.
- */
+var arr = [];
+var x;
+
+while (true) {
+    x = prompt("Введіть рядок");
+
+    if (x == "end") {
+        break;
+    }
+
+    arr.push(x);
+}
+
+var result = [];
+
+for (var i = 0; i < arr.length; i++) {
+    if (/\d/.test(arr[i])) {
+        result.push("Numbers: " + arr[i]);
+    } else {
+        result.push("No numbers: " + arr[i]);
+    }
+}
+
+console.table(result);
