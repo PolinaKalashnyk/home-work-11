@@ -1,1 +1,8 @@
-// Напишіть функцію addTwoDays(date), яка приймає об'єкт типу Date та додає до дати даного об'єкта два дні.
+function addTwoDays(date) {
+    date.setDate(date.getDate() + 2);
+    return date;
+}
+
+var date = new Date(2026, 11, 8);
+
+console.log(addTwoDays(date));
