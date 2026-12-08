@@ -1,6 +1,11 @@
-// Розширте тип об'єктів Array методом sortDesc(), який сортує масив за спаданням.
+Array.prototype.sortDesc = function() {
+    this.sort(function(a, b) {
+        return b - a;
+    });
+};
 
-// Ваш код
 var arr = [5, 1, 4, 2, 3];
+
 arr.sortDesc();
-console.log(arr); // [5, 4, 3, 2, 1]
+
+console.log(arr);
