@@ -1,7 +1,23 @@
-/**
-Створіть тип об'єктів прямокутник із властивостями
-координат верхньої лівої (x1, y1) та нижньої правої (x2, y2) вершини.
-Перевизначте методи toString() та valueOf().
-Метод toString() повинен повертати рядок із описом поточного стану.
-Метод valueOf() повинен повертати поточний периметр.
- */
+function Rectangle(x1, y1, x2, y2) {
+    this.x1 = x1;
+    this.y1 = y1;
+    this.x2 = x2;
+    this.y2 = y2;
+
+    this.toString = function() {
+        return "Прямокутник: x1 = " + this.x1 + ", y1 = " + this.y1 +
+            ", x2 = " + this.x2 + ", y2 = " + this.y2;
+    };
+
+    this.valueOf = function() {
+        let a = Math.abs(this.x2 - this.x1);
+        let b = Math.abs(this.y2 - this.y1);
+
+        return 2 * (a + b);
+    };
+}
+
+let rect = new Rectangle(2, 8, 7, 3);
+
+console.log(rect.toString());
+console.log(rect.valueOf());
